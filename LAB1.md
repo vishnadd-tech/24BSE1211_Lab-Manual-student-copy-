@@ -27,4 +27,4 @@ Write and execute foundational Python programs demonstrating: (1) Hello World, (
 
 
 ---
-[https://colab.research.google.com/drive/1YvDXDLuFBWa75Np12qbv8qBGlZAILOBg?usp=sharing](https://colab.research.google.com/drive/1v3X44YLlDQBy7GLSlk_Cor7zMzss2q_S?usp=sharing)
+https://colab.research.google.com/drive/1v3X44YLlDQBy7GLSlk_Cor7zMzss2q_S?usp=sharing
