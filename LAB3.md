@@ -25,47 +25,9 @@ Compute the gradient of a scalar field and visualize.
 Find the gradient of the scalar field $f = x^2 + y^2 + z^2$ and plot the gradient field in the $z = 0$ plane over $[-10, 10] \times [-10, 10]$.
 
 ```{pyodide-python}
-import sympy as sp
-import numpy as np
-import matplotlib.pyplot as plt
+(COPY THE CODE HERE)
 
-# Step 2 & 3: Define the symbols and the scalar field
-x, y, z = sp.symbols('x y z')
-scalar_field = x**2 + y**2 + z**2
-
-# Step 4: Compute the gradient symbolically
-gradient = sp.Matrix([sp.diff(scalar_field, var) for var in (x, y, z)])
-print("=== THEORY CHECKPOINT: BASE CASE ===")
-print("Scalar Field f(x,y,z):", scalar_field)
-print("Symbolic Gradient grad(f):", list(gradient))
-
-# Step 5, 6 & 7: Define a grid of points and evaluate gradient components (z = 0 plane)
-x_vals = np.linspace(-10, 10, 20)
-y_vals = np.linspace(-10, 10, 20)
-z_val = 0.0
-X, Y = np.meshgrid(x_vals, y_vals)
-
-grad_func = sp.lambdify((x, y, z), list(gradient), 'numpy')
-U, V, W = grad_func(X, Y, z_val)
-
-# CO1 Numerical Verifier: 2D Central Finite-Difference Gradient
-dy = y_vals[1] - y_vals[0]
-dx = x_vals[1] - x_vals[0]
-df_dy_num, df_dx_num = np.gradient(X**2 + Y**2, dy, dx)
-interior_err = np.max(np.abs(U[1:-1, 1:-1] - df_dx_num[1:-1, 1:-1]))
-print(f"Numerical Finite-Difference Interior Max Error: {interior_err:.6e}")
-
-# Step 8: Plot the gradient vectors using matplotlib
-fig, ax = plt.subplots(figsize=(6, 4.8))
-cp = ax.contourf(X, Y, X**2 + Y**2, levels=15, cmap='YlGnBu', alpha=0.55)
-plt.colorbar(cp, ax=ax, label='f(x, y, 0)')
-ax.quiver(X, Y, U, V, color='darkred')
-ax.set_xlabel('X'); ax.set_ylabel('Y')
-ax.set_title('Gradient Vectors of the Scalar Field f = x^2 + y^2 + z^2')
-ax.axis('equal')
-plt.tight_layout()
-plt.show()
-```
+https://colab.research.google.com/drive/1b2YaiJ0RXvYj8ctYU4uiWxbj_nd83Sdw?usp=sharing
 
 ### Result and Discussion
 Evaluated the gradient of the scalar field $f = x^2 + y^2 + z^2$ using `SymPy` as $(2x, 2y, 2z)$. Identified it as a vector field, verified it numerically via central finite differences, and plotted the vector field using `NumPy` and `Matplotlib` libraries.
@@ -150,4 +112,4 @@ plt.show()
 ```
 
 ---
-https://colab.research.google.com/drive/1Ujk3eAgYkq4ClWCPbKy0wOjNuG2V83Nl?usp=sharing
+
