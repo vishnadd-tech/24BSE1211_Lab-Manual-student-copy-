@@ -26,51 +26,9 @@ Evaluate the line integral of the vector field along a parametrized curve.
 Evaluate the line integral of the vector field $\mathbf{F}(x,y,z) = (xy, yz, zx)$ along the curve $\mathbf{r}(t) = (\sin t, \cos t, t)$ for $0 \le t \le \pi$.
 
 ```{pyodide-python}
-import sympy as sp
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Step 1, 2 & 3: Define parameters, vector field F, and parameterized curve r(t)
-t, x, y, z = sp.symbols('t x y z')
-P, Q, R = x * y, y * z, z * x
-F = sp.Matrix([P, Q, R])
-
-x_t, y_t, z_t = sp.sin(t), sp.cos(t), t
-r_t = sp.Matrix([x_t, y_t, z_t])
-
-# Step 4, 5, 6 & 7: Substitute r(t), differentiate, take dot product, and integrate
-F_r_t = F.subs({x: x_t, y: y_t, z: z_t})
-dr_t = sp.diff(r_t, t)
-integrand = sp.simplify(F_r_t.dot(dr_t))
-line_integral = sp.integrate(integrand, (t, 0, sp.pi))
-
-# CO2 Numerical Trapezoidal Quadrature Verifier
-t_vals = np.linspace(0, np.pi, 400)
-trapz_val = np.trapz(sp.lambdify(t, integrand, 'numpy')(t_vals), t_vals)
-
-print("=== THEORY CHECKPOINT: BASE CASE LINE INTEGRAL ===")
-print("1. Parameterized F(r(t)) :", list(F_r_t))
-print("2. Tangent Vector dr/dt  :", list(dr_t))
-print("3. Integrand F(r(t)).dr  :", integrand)
-print(f"4. Exact Line Integral   : {line_integral} ≈ {float(line_integral):.8f}")
-print(f"5. Numerical Trapezoidal : {trapz_val:.8f} | Error = {abs(float(line_integral) - trapz_val):.2e}")
-
-# Step 8, 9 & 10: Evaluate vector field on 3D grid and plot with curve r(t)
-F_func = sp.lambdify((x, y, z), (P, Q, R), 'numpy')
-X, Y, Z = np.meshgrid(np.linspace(-1, 1, 6), np.linspace(-1, 1, 6), np.linspace(0, np.pi, 6))
-U, V, W = F_func(X, Y, Z)
-
-fig = plt.figure(figsize=(7, 4.8))
-ax = fig.add_subplot(111, projection='3d')
-ax.quiver(X, Y, Z, U, V, W, length=0.2, normalize=True, color='blue', alpha=0.5)
-ax.plot(np.sin(t_vals), np.cos(t_vals), t_vals, color='red', linewidth=2.5, label='Curve r(t)')
-ax.set_xlabel('X'); ax.set_ylabel('Y'); ax.set_zlabel('Z')
-ax.set_title('Vector Field and Parameterized Curve')
-ax.legend()
-plt.tight_layout()
-plt.show()
+(COPY THE CODE HERE)
 ```
-
+https://colab.research.google.com/drive/1r1zf7CqmAe7lu8TCpoctHPMcy2Fdchff?usp=sharing
 ### Result and Discussion
 Evaluated the line integral of the given vector field $\mathbf{F}(x,y,z) = (xy, yz, zx)$ along the parametrized helix $\mathbf{r}(t) = (\sin t, \cos t, t)$ for $0 \le t \le \pi$, verified it numerically via composite trapezoidal quadrature, and plotted the 3D vector field and curve using `NumPy` and `Axes3D`.
 
@@ -120,4 +78,4 @@ print(f"Exact Work Done = {work_E_exact} ({float(work_E_exact):.6f} J) | Numeric
 
 ---
 
-https://colab.research.google.com/drive/1QVQBJeBAc_T5v7wZoM72nV2S5fok-Fa1#scrollTo=tYvZ1qfCGLMi
+
