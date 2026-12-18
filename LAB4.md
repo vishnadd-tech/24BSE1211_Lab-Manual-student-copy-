@@ -26,121 +26,9 @@ Compute the divergence and curl of a vector field and visualize.
 * **Step 11:** Plot the curl of the vector field in an adjacent 3D subplot.
 
 ### Case
-Find the divergence and curl of the vector field $\mathbf{F} = xy\mathbf{i} + yz\mathbf{j} + zx\mathbf{k}$ and plot the vector fields over $[-1, 1]^3$.
 
-```{pyodide-python}
-
-import sympy as sp
-from sympy.vector import CoordSys3D, divergence, curl
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Step 1: Define coordinate system
-N = CoordSys3D('N')
-
-# Step 2: Define vector field
-F_base = (
-    (N.x * N.y) * N.i
-    + (N.y * N.z) * N.j
-    + (N.z * N.x) * N.k
-)
-
-# Step 3: Calculate divergence and curl
-divergence_F = divergence(F_base)
-curl_F = curl(F_base)
-
-print("=== THEORY CHECKPOINT ===")
-print("1. Symbolic Divergence:", divergence_F)
-print("2. Symbolic Curl:", curl_F)
-
-# Step 4: Define numerical functions
-x, y, z = sp.symbols('x y z')
-
-F_num = sp.lambdify(
-    (x, y, z),
-    (x*y, y*z, z*x),
-    'numpy'
-)
-
-curl_num = sp.lambdify(
-    (x, y, z),
-    (-y, -z, -x),
-    'numpy'
-)
-
-# Step 5: Create 3D grid
-grid_pts = np.linspace(-1, 1, 6)
-
-X, Y, Z = np.meshgrid(
-    grid_pts, grid_pts, grid_pts
-)
-
-U, V, W = F_num(X, Y, Z)
-Curl_U, Curl_V, Curl_W = curl_num(X, Y, Z)
-
-# Step 6: Numerical finite-difference verification
-h = 1e-5
-p0 = (1.0, 2.0, 3.0)
-
-div_fd = (
-    (F_num(p0[0]+h, p0[1], p0[2])[0] -
-     F_num(p0[0]-h, p0[1], p0[2])[0]) / (2*h)
-
-    + (F_num(p0[0], p0[1]+h, p0[2])[1] -
-       F_num(p0[0], p0[1]-h, p0[2])[1]) / (2*h)
-
-    + (F_num(p0[0], p0[1], p0[2]+h)[2] -
-       F_num(p0[0], p0[1], p0[2]-h)[2]) / (2*h)
-)
-
-print(
-    f"3. Numerical FD Divergence at (1,2,3): "
-    f"{div_fd:.6f}"
-)
-
-print("Exact Divergence:", sum(p0))
-
-# Step 7: Plot vector field and curl
-fig = plt.figure(figsize=(12, 5))
-
-# Original vector field
-ax1 = fig.add_subplot(121, projection='3d')
-
-ax1.quiver(
-    X, Y, Z, U, V, W,
-    length=0.2,
-    normalize=True,
-    color='royalblue'
-)
-
-ax1.set_xlabel('X')
-ax1.set_ylabel('Y')
-ax1.set_zlabel('Z')
-ax1.set_title('Original Vector Field')
-
-# Curl vector field
-ax2 = fig.add_subplot(122, projection='3d')
-
-ax2.quiver(
-    X, Y, Z,
-    Curl_U, Curl_V, Curl_W,
-    length=0.2,
-    normalize=True,
-    color='red'
-)
-
-ax2.set_xlabel('X')
-ax2.set_ylabel('Y')
-ax2.set_zlabel('Z')
-ax2.set_title('Curl of Vector Field')
-
-plt.tight_layout()
-plt.show()
-
-```
-
-### Result and Discussion
-Evaluated the divergence and curl of the given vector field $\mathbf{F} = xy\mathbf{i} + yz\mathbf{j} + zx\mathbf{k}$. Identified divergence as a scalar field ($x+y+z$) and curl as a vector field ($-y\mathbf{i} - z\mathbf{j} - x\mathbf{k}$). Plotted the vector field and curl using `NumPy` and `Axes3D`.
+(COPY THE CODE HERE)
+(https://colab.research.google.com/drive/1ksCCcWF6wTHyxFCKHh-wlws8gq6Rpp-l?usp=sharing)
 
 ### Application Problems
 
@@ -198,4 +86,4 @@ print("[Printed Page 28 Formula B = k*(-y, -x, 0)/r^2] -> (i) div(B) =", div_B_p
 ```
 
 ---
-https://colab.research.google.com/drive/1pvXcoPGa3HFGEjKbEwSrC6eK2l2l4cdv#scrollTo=xGqG0YQbFhp3
+
