@@ -23,56 +23,8 @@ Evaluate the line integral of the vector field along a curve using Green's theor
 Evaluate the line integral of the vector field $\mathbf{F}(x,y) = (x^2 - y, x + y^2)$ along the positively oriented unit circle $C$ defined by $x^2 + y^2 = 1$ using Green's theorem.
 
 ```{pyodide-python}
-import sympy as sp
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Step 2: Define variables, vector field components, and partial derivatives
-x, y, r, theta, t = sp.symbols('x y r theta t', real=True)
-P = x**2 - y
-Q = x + y**2
-
-dQ_dx = sp.diff(Q, x)
-dP_dy = sp.diff(P, y)
-integrand = dQ_dx - dP_dy
-
-# Step 3 & 4: Polar coordinate transformation and double integral over unit disk
-x_polar = r * sp.cos(theta)
-y_polar = r * sp.sin(theta)
-integrand_polar = integrand.subs({x: x_polar, y: y_polar}) * r
-area_integral = sp.integrate(integrand_polar, (r, 0, 1), (theta, 0, 2 * sp.pi))
-
-# Direct LHS Boundary Line Integral Verification
-xc, yc = sp.cos(t), sp.sin(t)
-lhs_line = sp.integrate(P.subs({x: xc, y: yc})*sp.diff(xc, t) + Q.subs({x: xc, y: yc})*sp.diff(yc, t), (t, 0, 2*sp.pi))
-
-# CO3 Numerical 2D Polar Riemann Grid Verifier
-r_edges = np.linspace(0, 1, 100)
-th_edges = np.linspace(0, 2 * np.pi, 100)
-R_mid, _ = np.meshgrid(0.5*(r_edges[:-1] + r_edges[1:]), 0.5*(th_edges[:-1] + th_edges[1:]))
-num_area_int = np.sum(2.0 * R_mid * (r_edges[1] - r_edges[0]) * (th_edges[1] - th_edges[0]))
-
-print("=== THEORY CHECKPOINT: GREEN'S THEOREM BASE CASE ===")
-print(f"1. Partial Derivatives : dQ/dx = {dQ_dx}, dP/dy = {dP_dy} -> (dQ/dx - dP/dy) = {integrand}")
-print(f"2. Polar Integrand * r : {integrand_polar}")
-print(f"3. RHS Double Integral : {area_integral} ≈ {float(area_integral):.6f}")
-print(f"4. LHS Line Integral   : {lhs_line} ≈ {float(lhs_line):.6f} | Numerical Grid Sum = {num_area_int:.6f}")
-
-# Step 5, 6 & 7: Plot the vector field and unit circle region D
-Xg, Yg = np.meshgrid(np.linspace(-1.5, 1.5, 20), np.linspace(-1.5, 1.5, 20))
-U = Xg**2 - Yg
-V = Xg + Yg**2
-th_plot = np.linspace(0, 2 * np.pi, 100)
-
-plt.figure(figsize=(5.8, 5.2))
-plt.quiver(Xg, Yg, U, V, color='blue', alpha=0.5)
-plt.plot(np.cos(th_plot), np.sin(th_plot), color='red', linewidth=2, label='Unit Circle')
-plt.fill(np.cos(th_plot), np.sin(th_plot), 'red', alpha=0.2)
-plt.xlabel('X'); plt.ylabel('Y'); plt.title('Vector Field and Unit Circle')
-plt.axhline(0, color='black', linewidth=0.5); plt.axvline(0, color='black', linewidth=0.5)
-plt.grid(color='gray', linestyle='--', linewidth=0.5); plt.legend(); plt.axis('equal')
-plt.tight_layout()
-plt.show()
+(COPY THE CODE HERE)
+(https://colab.research.google.com/drive/1QV4zZLLjHTUz3DQdqoUJ8bwpFpz42iJk?usp=sharing)
 ```
 
 ### Result and Discussion
