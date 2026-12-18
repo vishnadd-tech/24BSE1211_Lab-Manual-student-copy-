@@ -23,120 +23,17 @@ Introduce the scientific Python libraries `NumPy`, `SymPy`, and `Matplotlib` as 
 3. **Matplotlib:** Plot line and scatter data $x = [1, 2, 3, 4, 5], y = [2, 3, 5, 7, 11]$, categorical bar charts, and normal distribution histograms.
 
 ```{pyodide-python}
-import numpy as np
-import sympy as sp
-import matplotlib.pyplot as plt
-
-# ==========================================
-# Basic Usage of NumPy
-# ==========================================
-1.Importing NumPy
-import numpy as np
-
-2.Creating Arrays
-# Creating a 1D array
-array_1d = np.array([1, 2, 3, 4, 5])
-print("1D Array:", array_1d)
-
-# Creating a 2D array
-array_2d = np.array([[1, 2, 3], [4, 5, 6]])
-print("2D Array:\n", array_2d)
-
-# Using NumPy Functions
-
- # Creating an array of zeros
-zeros = np.zeros((2, 3))
-print("Array of Zeros:\n", zeros)
-
-# Creating an array of ones
-ones = np.ones((2, 3))
-print("Array of Ones:\n", ones)
-
-# Creating an array with a range of values
-range_array = np.arange(10)
-print("Range Array:", range_array)
-
-# Creating an array with evenly spaced values
-linspace_array = np.linspace(0, 1, 5)
-print("Linspace Array:", linspace_array)
-
-# 3.Basic Operations
-
-# Element-wise addition
-a = np.array([1, 2, 3])
-b = np.array([4, 5, 6])
-print("Addition:", a + b)
-
-# Element-wise subtraction
-print("Subtraction:", a - b)
-
-# Element-wise multiplication
-print("Multiplication:", a * b)
-
-# Element-wise division
-print("Division:", a / b)
-
-#Mathematical Functions
-
-# Sine function
-angles = np.array([0, np.pi/2, np.pi])
-sin_values = np.sin(angles)
-print("Sine Values:", sin_values)
-
-# Exponential function
-exp_values = np.exp(a)
-print("Exponential Values:", exp_values)
-
-# Square root function
-sqrt_values = np.sqrt(a)
-print("Square Root Values:", sqrt_values)
 
 
 
-# ==========================================
-# 2. Basic Usage of SymPy
-# ==========================================
-x, y = sp.symbols('x y')
-expr = x**2 + 2*x + 1
-eq = sp.Eq(x**2 - 4, 0)
-f_calc = sp.sin(x) * sp.exp(x)
 
-print("\n=== 2. SYMPY SYMBOLIC COMPUTATION ===")
-print("Simplified:", sp.simplify(expr), "| Expanded (x+1)^2:", sp.expand((x + 1)**2))
-print("Solutions of x^2 - 4 = 0:", sp.solve(eq, x))
-print("Derivative of sin(x)*e^x:", sp.diff(f_calc, x))
-print("Integral of sin(x)*e^x  :", sp.integrate(f_calc, x))
-print("Limit of sin(x)/x -> 0  :", sp.limit(sp.sin(x) / x, x, 0))
-print("Series of e^x (order 6) :", sp.series(sp.exp(x), x, 0, 6))
 
-# ==========================================
-# 3. Basic Usage of Matplotlib
-# ==========================================
-x_data = [1, 2, 3, 4, 5]
-y_data = [2, 3, 5, 7, 11]
-categories = ['A', 'B', 'C', 'D']
-values = [4, 7, 1, 8]
-np.random.seed(ROLL_SEED)
-hist_data = np.random.randn(1000)
 
-fig, axes = plt.subplots(1, 3, figsize=(12, 3.5))
 
-axes[0].plot(x_data, y_data, color='green', marker='o', linestyle='dashed', linewidth=2, markersize=8)
-axes[0].set_xlabel('x-axis'); axes[0].set_ylabel('y-axis'); axes[0].set_title('Customized Line & Scatter Plot')
-axes[0].grid(True, alpha=0.3)
-
-axes[1].bar(categories, values, color=['royalblue', 'teal', 'darkorange', 'crimson'])
-axes[1].set_xlabel('Categories'); axes[1].set_ylabel('Values'); axes[1].set_title('Basic Bar Plot')
-
-axes[2].hist(hist_data, bins=30, color='steelblue', edgecolor='white')
-axes[2].set_xlabel('Value'); axes[2].set_ylabel('Frequency'); axes[2].set_title('Basic Histogram (N=1000)')
-
-plt.tight_layout()
-plt.show()
-```
 
 ### Result and Discussion
 Practiced vectorized array creation, slicing, and broadcasting in `NumPy`, exact symbolic differentiation, integration, limits, and series expansions in `SymPy`, and scientific plotting in `Matplotlib`.
 
 ---
-https://colab.research.google.com/drive/1GkGxh2C2acLxFjDiLY3aQ-te-fckwOhM?usp=sharing
+
+(https://colab.research.google.com/drive/1I243uUhy4py9ZCgFG0gmt6U3gztX05Yq?usp=sharing)
